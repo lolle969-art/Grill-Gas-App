@@ -1,0 +1,453 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Apple Design System Colors */
+  --radius: 0.75rem; /* 12px - Apple's preferred radius */
+  --background: #F2F2F7; /* Apple Light Gray Background */
+  --foreground: #000000; /* Apple Black Text */
+  --card: #FFFFFF; /* Pure White Cards */
+  --card-foreground: #000000;
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+  --primary: #007AFF; /* Apple Blue */
+  --primary-foreground: #FFFFFF;
+  --secondary: #34C759; /* Apple Green */
+  --secondary-foreground: #FFFFFF;
+  --muted: #F2F2F7; /* Apple Light Gray */
+  --muted-foreground: #8E8E93; /* Apple Gray */
+  --accent: #34C759; /* Apple Green */
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF3B30; /* Apple Red */
+  --border: #D1D1D6; /* Apple Separator */
+  --input: #E5E5EA; /* Apple Input Background */
+  --ring: #007AFF; /* Apple Blue Focus Ring */
+}
+
+.dark {
+  /* Apple Dark Mode Colors */
+  --background: #000000; /* Pure Black Background */
+  --foreground: #FFFFFF; /* White Text */
+  --card: #1C1C1E; /* Apple Dark Gray */
+  --card-foreground: #FFFFFF;
+  --popover: #1C1C1E;
+  --popover-foreground: #FFFFFF;
+  --primary: #0A84FF; /* Apple Blue Dark Mode */
+  --primary-foreground: #FFFFFF;
+  --secondary: #30D158; /* Apple Green Dark Mode */
+  --secondary-foreground: #000000;
+  --muted: #1C1C1E; /* Apple Dark Gray */
+  --muted-foreground: #8E8E93; /* Apple Gray */
+  --accent: #30D158; /* Apple Green Dark Mode */
+  --accent-foreground: #000000;
+  --destructive: #FF453A; /* Apple Red Dark Mode */
+  --border: #38383A; /* Apple Separator Dark */
+  --input: #2C2C2E; /* Apple Input Background Dark */
+  --ring: #0A84FF; /* Apple Blue Focus Ring Dark */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Apple Typography Scale */
+  h1 {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  
+  h3 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  
+  h4 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+}
+
+/* Apple-Style Custom Components */
+
+.container {
+  @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.header {
+  @apply bg-card text-foreground py-6 shadow-sm border-b border-border;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.header-title {
+  @apply text-center text-2xl font-bold tracking-tight;
+}
+
+.nav {
+  @apply flex justify-center bg-card/80 backdrop-blur-md rounded-2xl shadow-sm p-1 mb-8 border border-border;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.nav-button {
+  @apply px-6 py-3 rounded-xl font-semibold transition-all duration-200 ease-out;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.nav-button:hover {
+  @apply bg-muted/50;
+  transform: translateY(-1px);
+}
+
+.nav-button.active {
+  @apply bg-primary text-primary-foreground shadow-md;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+}
+
+.card {
+  @apply bg-card rounded-2xl shadow-sm p-8 mb-8 border border-border;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.card-title {
+  @apply text-xl font-bold mb-6 text-foreground tracking-tight;
+  letter-spacing: -0.02em;
+}
+
+.form-group {
+  @apply mb-6;
+}
+
+.label {
+  @apply block mb-3 font-semibold text-foreground;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.input {
+  @apply w-full px-4 py-3 border border-input rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-200;
+  font-size: 16px;
+  background-color: var(--input);
+}
+
+.input:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.15);
+}
+
+.button-group {
+  @apply flex gap-3 mb-6;
+}
+
+.button {
+  @apply flex-1 px-4 py-3 rounded-xl font-semibold transition-all duration-200 ease-out;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button-primary {
+  @apply bg-primary text-primary-foreground;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+.button-primary:hover {
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.4);
+}
+
+.button-secondary {
+  @apply bg-secondary text-secondary-foreground;
+  box-shadow: 0 2px 8px rgba(52, 199, 89, 0.3);
+}
+
+.button-secondary:hover {
+  box-shadow: 0 4px 12px rgba(52, 199, 89, 0.4);
+}
+
+.button-outline {
+  @apply border-2 border-border text-foreground bg-card hover:bg-muted/50;
+}
+
+.button-outline.active {
+  @apply bg-primary text-primary-foreground border-primary;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+.slider-container {
+  @apply mb-6;
+}
+
+.slider-labels {
+  @apply flex justify-between mb-3 text-sm text-muted-foreground font-medium;
+}
+
+.slider {
+  @apply w-full h-2 bg-muted rounded-full appearance-none cursor-pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  @apply appearance-none w-6 h-6 rounded-full bg-primary cursor-pointer shadow-md;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+.slider::-moz-range-thumb {
+  @apply w-6 h-6 rounded-full bg-primary border-0 cursor-pointer shadow-md;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+.advanced-options {
+  @apply flex justify-center mb-8;
+}
+
+.advanced-options button {
+  @apply text-primary font-semibold px-6 py-3 rounded-xl bg-primary/10 hover:bg-primary/20 transition-all duration-200;
+  letter-spacing: -0.01em;
+}
+
+/* FIX: Erweiterte Optionen - Windverhältnisse zentriert */
+.advanced-options-content {
+  @apply w-full;
+}
+
+.advanced-options-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-6 mb-6;
+}
+
+.advanced-option-group {
+  @apply flex flex-col items-center text-center;
+}
+
+.wind-conditions-container {
+  @apply flex justify-center items-center w-full;
+}
+
+.wind-conditions {
+  @apply flex gap-2 justify-center items-center;
+}
+
+.wind-button {
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 border-2;
+}
+
+.wind-button.active {
+  @apply bg-primary text-primary-foreground border-primary;
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+.wind-button:not(.active) {
+  @apply border-border text-foreground bg-card hover:bg-muted/50;
+}
+
+.result {
+  @apply text-center;
+}
+
+.result-title {
+  @apply text-xl font-bold mb-6 tracking-tight;
+  letter-spacing: -0.02em;
+}
+
+.result-time {
+  @apply text-4xl font-bold text-primary mb-6 tracking-tight;
+  letter-spacing: -0.03em;
+}
+
+.progress-container {
+  @apply w-full h-3 bg-muted rounded-full mb-4 overflow-hidden;
+}
+
+.progress-bar {
+  @apply h-full bg-accent rounded-full transition-all duration-500 ease-out;
+  box-shadow: 0 0 10px rgba(52, 199, 89, 0.3);
+}
+
+.result-percentage {
+  @apply mb-3 text-muted-foreground font-medium;
+}
+
+.result-consumption {
+  @apply font-bold text-lg;
+}
+
+.profile-card {
+  @apply flex justify-between items-center p-6 rounded-2xl bg-card shadow-sm mb-4 border border-border;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.profile-info {
+  @apply flex-1;
+}
+
+.profile-name {
+  @apply font-bold text-lg mb-2 tracking-tight;
+  letter-spacing: -0.02em;
+}
+
+.profile-details {
+  @apply text-muted-foreground text-sm font-medium;
+}
+
+.profile-actions {
+  @apply flex gap-3;
+}
+
+.add-profile {
+  @apply flex justify-center mb-8;
+}
+
+.add-profile button {
+  @apply bg-primary text-primary-foreground px-8 py-4 rounded-2xl font-semibold shadow-md transition-all duration-200;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+  letter-spacing: -0.01em;
+}
+
+.add-profile button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 122, 255, 0.4);
+}
+
+.footer {
+  @apply text-center py-6 text-muted-foreground text-sm mt-12 font-medium;
+}
+
+/* Apple-style animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Responsive Design - Apple Style */
+@media (max-width: 640px) {
+  .card {
+    @apply p-6;
+  }
+  
+  .profile-card {
+    @apply flex-col items-start;
+  }
+  
+  .profile-actions {
+    @apply mt-4 w-full justify-end;
+  }
+  
+  .nav {
+    @apply p-1;
+  }
+  
+  .nav-button {
+    @apply px-4 py-2 text-sm;
+  }
+  
+  .header-title {
+    @apply text-xl;
+  }
+  
+  .result-time {
+    @apply text-3xl;
+  }
+  
+  .advanced-options-grid {
+    @apply grid-cols-1;
+  }
+  
+  .wind-conditions {
+    @apply flex-wrap;
+  }
+}
+
+/* Dark mode specific adjustments */
+@media (prefers-color-scheme: dark) {
+  .card, .profile-card, .nav {
+    box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1), 0 1px 2px rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* Focus states for accessibility */
+.button:focus-visible,
+.input:focus-visible,
+.nav-button:focus-visible,
+.wind-button:focus-visible {
+  @apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
